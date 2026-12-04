@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Non-PII session and UI preferences for an authenticated user (language, slow speech, theme).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred ISO language code.",
+          "enum": ["ta", "en", "hi", "te", "kn", "ml", "bn", "mr", "gu", "pa", "or", "ur"]
+        },
+        "speakSlowly": {
+          "type": "boolean",
+          "description": "Whether spoken responses should play slowly."
+        },
+        "theme": {
+          "type": "string",
+          "description": "UI color theme preference.",
+          "enum": ["light", "dark"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": ["userId", "language", "speakSlowly", "theme", "updatedAt"]
+    },
+    "SavedScheme": {
+      "title": "SavedScheme",
+      "description": "A bookmarked government or India Post scheme ID saved by the user (strictly no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schemeId": {
+          "type": "string",
+          "description": "Identifier of the bookmarked scheme (e.g. W1, F1, P9).",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[A-Z][0-9]{1,3}$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Scheme category label.",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the scheme was bookmarked."
+        }
+      },
+      "required": ["userId", "schemeId", "category", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/preferences/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Stores user UI language, speech pace, and theme preferences without PII."
+    },
+    "/users/{userId}/bookmarks/{schemeId}": {
+      "schema": {
+        "$ref": "#/entities/SavedScheme"
+      },
+      "description": "Stores bookmarked scheme IDs for quick revisit without personal profile data."
+    }
+  }
+}

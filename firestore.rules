@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSchemeId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 16 && id.matches('^[A-Z][0-9]{1,3}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string
+        && lang.size() == 2
+        && lang in ['ta', 'en', 'hi', 'te', 'kn', 'ml', 'bn', 'mr', 'gu', 'pa', 'or', 'ur'];
+    }
+
+    function isValidTheme(theme) {
+      return theme is string
+        && theme.size() >= 4
+        && theme.size() <= 5
+        && theme in ['light', 'dark'];
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll(['userId', 'language', 'speakSlowly', 'theme', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'language', 'speakSlowly', 'theme', 'updatedAt'])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidLanguage(data.language)
+        && data.speakSlowly is bool
+        && isValidTheme(data.theme)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSavedScheme(data, userId, schemeId) {
+      return data.keys().hasAll(['userId', 'schemeId', 'category', 'savedAt'])
+        && data.keys().hasOnly(['userId', 'schemeId', 'category', 'savedAt'])
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidSchemeId(data.schemeId)
+        && data.schemeId == schemeId
+        && data.category is string
+        && data.category.size() >= 2
+        && data.category.size() <= 64
+        && data.savedAt is timestamp
+        && data.savedAt == request.time;
+    }
+
+    // Connection check document (read-only ping)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // User preferences (non-PII: language, speakSlowly, theme)
+    match /users/{userId}/preferences/{docId} {
+      allow get: if isValidId(userId) && docId == 'settings' && isVerifiedOwner(userId);
+      allow list: if isSignedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(userId)
+        && docId == 'settings'
+        && isVerifiedOwner(userId)
+        && isValidUserPreferences(incoming(), userId);
+      allow update: if isValidId(userId)
+        && docId == 'settings'
+        && isVerifiedOwner(userId)
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['language', 'speakSlowly', 'theme', 'updatedAt']);
+      allow delete: if isValidId(userId)
+        && docId == 'settings'
+        && isVerifiedOwner(userId);
+    }
+
+    // Saved bookmarked schemes (non-PII: schemeId, category, savedAt)
+    match /users/{userId}/bookmarks/{schemeId} {
+      allow get: if isValidId(userId) && isValidSchemeId(schemeId) && isVerifiedOwner(userId);
+      allow list: if isSignedIn()
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isValidSchemeId(schemeId)
+        && isVerifiedOwner(userId)
+        && isValidSavedScheme(incoming(), userId, schemeId);
+      allow update: if isValidId(userId)
+        && isValidSchemeId(schemeId)
+        && isVerifiedOwner(userId)
+        && isValidSavedScheme(incoming(), userId, schemeId)
+        && incoming().userId == existing().userId
+        && incoming().schemeId == existing().schemeId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'savedAt']);
+      allow delete: if isValidId(userId)
+        && isValidSchemeId(schemeId)
+        && isVerifiedOwner(userId);
+    }
+  }
+}

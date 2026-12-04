@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans Tamil', sans-serif;
+  --font-body: 'Noto Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gujarati',
+    'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Distinct Tamil Nadu Chettinad Sandstone & Lotus Sikku Kolam backdrop */
+.kolam-bg {
+  background-color: #F6EFE2;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 10 C74 30 90 46 110 60 C90 74 74 90 60 110 C46 90 30 74 10 60 C30 46 46 30 60 10 Z' stroke='%23B84B2A' stroke-opacity='0.14' stroke-width='1.35'/%3E%3Cpath d='M25 25 Q60 40 95 25 Q80 60 95 95 Q60 80 25 95 Q40 60 25 25 Z' stroke='%2314573A' stroke-opacity='0.12' stroke-width='1.2'/%3E%3Ccircle cx='60' cy='60' r='13' stroke='%23C98210' stroke-opacity='0.2' stroke-width='1.25'/%3E%3Ccircle cx='60' cy='60' r='26' stroke='%2314573A' stroke-opacity='0.08' stroke-width='1' stroke-dasharray='3 5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='60' cy='60' r='2.6' fill='%23B84B2A' fill-opacity='0.22'/%3E%3Ccircle cx='60' cy='24' r='2' fill='%23C98210' fill-opacity='0.26'/%3E%3Ccircle cx='96' cy='60' r='2' fill='%23C98210' fill-opacity='0.26'/%3E%3Ccircle cx='60' cy='96' r='2' fill='%23C98210' fill-opacity='0.26'/%3E%3Ccircle cx='24' cy='60' r='2' fill='%23C98210' fill-opacity='0.26'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%2314573A' fill-opacity='0.16'/%3E%3Ccircle cx='108' cy='12' r='1.8' fill='%2314573A' fill-opacity='0.16'/%3E%3Ccircle cx='12' cy='108' r='1.8' fill='%2314573A' fill-opacity='0.16'/%3E%3Ccircle cx='108' cy='108' r='1.8' fill='%2314573A' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 14%, rgba(232, 163, 23, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 88% 22%, rgba(201, 74, 41, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(20, 87, 58, 0.15) 0%, transparent 52%),
+    linear-gradient(160deg, #FBF5EA 0%, #F3E8D4 52%, #E8EFE6 100%);
+  background-size: 120px 120px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: scroll;
+}
+
+.dark .kolam-bg {
+  background-color: #091412;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 10 C74 30 90 46 110 60 C90 74 74 90 60 110 C46 90 30 74 10 60 C30 46 46 30 60 10 Z' stroke='%23E8A317' stroke-opacity='0.13' stroke-width='1.35'/%3E%3Cpath d='M25 25 Q60 40 95 25 Q80 60 95 95 Q60 80 25 95 Q40 60 25 25 Z' stroke='%236CD4A4' stroke-opacity='0.1' stroke-width='1.2'/%3E%3Ccircle cx='60' cy='60' r='13' stroke='%23E8A317' stroke-opacity='0.18' stroke-width='1.25'/%3E%3Ccircle cx='60' cy='60' r='26' stroke='%236CD4A4' stroke-opacity='0.08' stroke-width='1' stroke-dasharray='3 5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='60' cy='60' r='2.6' fill='%23E8A317' fill-opacity='0.22'/%3E%3Ccircle cx='60' cy='24' r='2' fill='%236CD4A4' fill-opacity='0.2'/%3E%3Ccircle cx='96' cy='60' r='2' fill='%236CD4A4' fill-opacity='0.2'/%3E%3Ccircle cx='60' cy='96' r='2' fill='%236CD4A4' fill-opacity='0.2'/%3E%3Ccircle cx='24' cy='60' r='2' fill='%236CD4A4' fill-opacity='0.2'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23E8A317' fill-opacity='0.16'/%3E%3Ccircle cx='108' cy='12' r='1.8' fill='%23E8A317' fill-opacity='0.16'/%3E%3Ccircle cx='12' cy='108' r='1.8' fill='%23E8A317' fill-opacity='0.16'/%3E%3Ccircle cx='108' cy='108' r='1.8' fill='%23E8A317' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 14% 16%, rgba(232, 163, 23, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(20, 120, 108, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(168, 72, 42, 0.14) 0%, transparent 50%),
+    linear-gradient(160deg, #0A1714 0%, #0D1E1D 52%, #131B24 100%);
+  background-size: 120px 120px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: scroll;
+}
+
+/* Marigold kolam diamond-and-dots divider strip */
+.kolam-border-strip {
+  height: 16px;
+  width: 100%;
+  background-color: #14573A;
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='16' viewBox='0 0 32 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 2 L24 8 L16 14 L8 8 Z' fill='none' stroke='%23E8A317' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='8' r='1.8' fill='%23FFF5D6'/%3E%3Ccircle cx='2' cy='8' r='1.4' fill='%23E8A317'/%3E%3Ccircle cx='30' cy='8' r='1.4' fill='%23E8A317'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+@keyframes micPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+.mic-listening-ring {
+  animation: micPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-listening-ring {
+    animation: none;
+    opacity: 0.35;
+    transform: scale(1.12);
+  }
+}

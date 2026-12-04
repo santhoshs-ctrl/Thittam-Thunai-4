@@ -1,0 +1,10 @@
+{
+  "name": "Thittam Thunai",
+  "description": "Voice-first multilingual assistant helping people in Tamil Nadu find government schemes and India Post savings schemes.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
